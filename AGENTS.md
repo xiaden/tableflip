@@ -32,6 +32,10 @@ After any code change, run:
 - **Vendored CJS modules** — use `// @ts-expect-error - vendored CJS module` before `import()` of files in `js/wasm/` and `js/vendor/`
 - **window/document access** — always guard with `typeof window !== 'undefined'` / `typeof document !== 'undefined'`
 
+## CI
+
+Mana runs `typecheck`, `lint` and `test` from `SRC/` on every push and pull request (declared in `.forge/testing/pre.yaml`, using the lock file `SRC/package-lock.json`). Discipline settings are in `discipline.toml` and `discipline-baseline.toml`.
+
 ## Testing
 
 - Uses Vitest (not node:test) with jsdom environment

@@ -1,0 +1,33 @@
+schema_version: 1
+kind: checks
+checks:
+  - name: typecheck
+    application: npm
+    version: '11.21.3'
+    target: {kind: repository, workdir: SRC}
+    selection: {script: typecheck}
+    stop_on_failure: false
+    required: true
+    publish_results: true
+    when: {paths: ['SRC/**', '.forge/**']}
+    environment: {provider: mana-node-container, node_version: '24.24.0', npm_version: '11.21.3', lockfile: package-lock.json}
+  - name: lint
+    application: npm
+    version: '11.21.3'
+    target: {kind: repository, workdir: SRC}
+    selection: {script: lint}
+    stop_on_failure: false
+    required: true
+    publish_results: true
+    when: {paths: ['SRC/**', '.forge/**']}
+    environment: {provider: mana-node-container, node_version: '24.24.0', npm_version: '11.21.3', lockfile: package-lock.json}
+  - name: test
+    application: npm
+    version: '11.21.3'
+    target: {kind: repository, workdir: SRC}
+    selection: {script: test}
+    stop_on_failure: false
+    required: true
+    publish_results: true
+    when: {paths: ['SRC/**', '.forge/**']}
+    environment: {provider: mana-node-container, node_version: '24.24.0', npm_version: '11.21.3', lockfile: package-lock.json}
