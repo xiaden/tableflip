@@ -6,7 +6,7 @@ checks:
     version: '11.21.3'
     target: {kind: repository, workdir: SRC}
     selection: {script: typecheck}
-    stop_on_failure: false
+    stop_on_failure: true
     required: true
     publish_results: true
     when: {paths: ['SRC/**', '.forge/**']}
@@ -16,7 +16,7 @@ checks:
     version: '11.21.3'
     target: {kind: repository, workdir: SRC}
     selection: {script: lint}
-    stop_on_failure: false
+    stop_on_failure: true
     required: true
     publish_results: true
     when: {paths: ['SRC/**', '.forge/**']}
@@ -26,7 +26,7 @@ checks:
     version: '11.21.3'
     target: {kind: repository, workdir: SRC}
     selection: {script: test}
-    stop_on_failure: false
+    stop_on_failure: true
     required: true
     publish_results: true
     when: {paths: ['SRC/**', '.forge/**']}
