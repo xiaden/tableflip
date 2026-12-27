@@ -1,0 +1,52 @@
+# tableflip's own tests for exactly one commit. Mana's GitHub publisher starts this for each commit on
+# main, and nothing goes to GitHub until it is green: the result of this run is the answer.
+# Same checks as .forge/testing/pre.yaml, plus the build.
+name: source-tests
+run-name: "tableflip ${{ inputs.sha }}"
+
+on:
+  workflow_dispatch:
+    inputs:
+      sha:
+        description: Full id of the commit to test
+        required: true
+        type: string
+
+permissions:
+  contents: read
+
+concurrency:
+  group: source-tests-${{ inputs.sha }}
+  cancel-in-progress: true
+
+env:
+  ASKED: ${{ inputs.sha }}
+  SOURCE: ${{ gitea.server_url }}/${{ gitea.repository }}.git
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    container:
+      image: node:24.24.0-bookworm@sha256:94e2ee3f505eff24c7ce2b866a6df9285f9652c42c9beefd1070ec3effc13e1f
+    defaults:
+      run:
+        shell: bash
+    steps:
+      - name: Check out exactly that commit
+        run: |
+          if ! printf '%s' "$ASKED" | grep -qxE '[0-9a-f]{40}'; then echo "Not a full commit id."; exit 1; fi
+          git init -q src && cd src
+          git fetch -q --depth 1 "$SOURCE" "$ASKED"
+          git checkout -q --detach FETCH_HEAD
+          test "$(git rev-parse HEAD)" = "$ASKED"
+      - working-directory: src/SRC
+        run: npm ci
+      - working-directory: src/SRC
+        run: npm run typecheck
+      - working-directory: src/SRC
+        run: npm run lint
+      - working-directory: src/SRC
+        run: npm test
+      - working-directory: src/SRC
+        run: npm run build
